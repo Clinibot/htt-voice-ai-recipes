@@ -9,8 +9,15 @@ Repo mantenido por la comunidad [IA al Teléfono](https://www.skool.com/ia-al-te
 | # | Carpeta | Qué hace | Stack |
 |---|---|---|---|
 | 01 | [`01-recordatorio-cita`](./01-recordatorio-cita) | Llama al paciente, le lee la fecha de su cita y captura confirmación por DTMF o voz. | Retell + Node/TS |
+| 02 | [`02-latencia-tips`](./02-latencia-tips) | 7 trucos para bajar la latencia percibida en agentes Retell/Vapi (snippets sueltos, no demo completa). | TS + bash |
 
-(Demo #2 saldrá con la misma idea pero usando Vapi, para comparar.)
+(Demo #2-completa saldrá con la misma idea que la #1 pero usando Vapi, para comparar.)
+
+## Posts / tutoriales
+
+- [`posts/01-recordatorio.md`](./posts/01-recordatorio.md) — Tu primer bot de voz que llama y agenda en 30 minutos.
+- [`posts/02-latencia.md`](./posts/02-latencia.md) — 7 trucos para bajar la latencia percibida en un agente de voz (acompañado por [`02-latencia-tips/`](./02-latencia-tips)).
+- [`posts/weekly/`](./posts/weekly) — digest semanal de novedades en voz AI para telefonía.
 
 ## Cómo usar este repo
 
