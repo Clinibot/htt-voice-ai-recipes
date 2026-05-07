@@ -1,0 +1,23 @@
+{
+  "name": "htt-recordatorio-cita",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo 01 — Bot de voz que llama al paciente y captura confirmación de cita.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "create-agent": "tsx src/createAgent.ts",
+    "call": "tsx src/placeCall.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "retell-sdk": "^4.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}
