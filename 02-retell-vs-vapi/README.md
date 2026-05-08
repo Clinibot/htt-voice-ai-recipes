@@ -20,7 +20,7 @@ Misma tarea, mismas variables, mismo guion, misma voz. Cambia solo el proveedor.
 
 Condiciones de prueba (importante leerlo, los números cambian si cambias esto):
 
-- **Modelo LLM:** `gpt-4o-mini`.
+- **Modelo LLM:** `gpt-4.1` (default actual; `gpt-4o-mini` quedó retirado en 2026-05).
 - **Voz:** ElevenLabs `Lucia` (es-ES), modelo `eleven_turbo_v2_5`.
 - **STT:** el que cada plataforma trae por defecto cuando configuras `language: es` (Retell elige internamente; en Vapi hemos fijado Deepgram `nova-2`).
 - **Región del callee:** España (móvil).

@@ -37,6 +37,10 @@ export const FIRST_MESSAGE = "Hola, ¿hablo con {{paciente}}?";
 // Modelo y voz "equivalentes" en las dos plataformas. Cambia ambos a la vez si
 // quieres re-medir con otro setup; si los dejas distintos, la comparación pierde
 // validez.
-export const SHARED_MODEL = "gpt-4o-mini";
+//
+// Default fijado a gpt-4.1 (gpt-4o-mini quedó retirado en 2026-05). Si tu
+// proveedor de orquestación todavía no aceptó "gpt-4.1" como string del
+// modelo, comprueba el dashboard antes de re-medir.
+export const SHARED_MODEL = "gpt-4.1";
 // ElevenLabs Lucia (voz ES nativa) está disponible en los dos catálogos.
 export const SHARED_VOICE_ID = "Lucia";

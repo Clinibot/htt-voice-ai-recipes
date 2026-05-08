@@ -42,9 +42,9 @@ Lo conversacional (el guion del bot) **es exactamente el mismo string** en los d
 
 ## Cómo medir latencia sin trampas
 
-El error típico en estos benchmarks es comparar peras con manzanas — un proveedor con voz `nova` y el otro con voz `lucia`, o uno con `gpt-4o` y otro con `gpt-4o-mini`. El demo fija:
+El error típico en estos benchmarks es comparar peras con manzanas — un proveedor con voz `nova` y el otro con voz `lucia`, o uno con `gpt-4.1` y otro con un modelo más viejo. El demo fija:
 
-- Modelo LLM: **`gpt-4o-mini`** en los dos.
+- Modelo LLM: **`gpt-4.1`** en los dos.
 - Voz: **ElevenLabs `Lucia`** modelo `eleven_turbo_v2_5` en los dos.
 - Idioma: **`es-ES`** en los dos.
 - Origen: número español, callee móvil España.
