@@ -1,6 +1,6 @@
 # Prompt compartido — recordatorio de cita
 
-Mismo guion para Retell y Vapi. La fuente de verdad es `src/prompt.ts`; este archivo es la versión legible para revisar el guion sin abrir el código.
+Mismo guion para Retell y ElevenLabs Conversational AI. La fuente de verdad es `src/prompt.ts`; este archivo es la versión legible para revisar el guion sin abrir el código.
 
 ## Variables de runtime
 
@@ -10,7 +10,12 @@ Mismo guion para Retell y Vapi. La fuente de verdad es `src/prompt.ts`; este arc
 | `cita`       | tu CRM           | `martes 12 de mayo a las 10:30`               |
 | `negocio`    | tu CRM           | `Clínica Dental Sol`                          |
 
-En Retell se inyectan vía `retell_llm_dynamic_variables`, en Vapi vía `assistantOverrides.variableValues`.
+En Retell se inyectan vía `retell_llm_dynamic_variables`. En ElevenLabs Conversational AI vía `conversation_initiation_client_data.dynamic_variables` en el body del `POST /v1/convai/twilio/outbound-call`.
+
+## Modelo y voz
+
+- LLM: `gpt-4.1` (default HTT desde mayo 2026; `gpt-4o-mini` quedó retirado).
+- Voz: ElevenLabs `Lucia` (es-ES nativa). En Retell se referencia como `11labs-Lucia`; en ElevenLabs Conv AI es la propia Lucia (mismo modelo de voz).
 
 ## Mensaje inicial
 

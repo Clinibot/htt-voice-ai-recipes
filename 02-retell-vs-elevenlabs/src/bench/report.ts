@@ -2,18 +2,17 @@
 //   - latencia TTFA (tiempo a primera palabra del bot tras descolgar) p50/p95
 //   - duración media
 //   - coste medio por llamada y coste por minuto
-//   - desglose por componente cuando el provider lo expone
 //
-// Uso:
-//   npm run bench:report -- <bench-id>
-//   npm run bench:report -- bench-runs/<bench-id>.jsonl
+// Aviso: el coste de ElevenLabs Conv AI no incluye telefonía Twilio
+// (eso lo cobra Twilio aparte). El coste de Retell sí incluye telefonía.
+// La columna "coste" del report te avisa de esa asimetría.
 
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import type { BenchEvent } from "./store.js";
 
 type Row = {
-  provider: "retell" | "vapi";
+  provider: "retell" | "elevenlabs";
   callId: string;
   ttfaMs?: number;
   durationSec?: number;
@@ -72,30 +71,20 @@ function avg(values: number[]) {
   return values.reduce((a, b) => a + b, 0) / values.length;
 }
 
-function fmt(n: number | null | undefined, suffix = "") {
-  return n == null ? "—" : `${Math.round(n)}${suffix}`;
-}
+function fmt(n: number | null | undefined, suffix = "") { return n == null ? "—" : `${Math.round(n)}${suffix}`; }
+function fmt2(n: number | null | undefined, suffix = "") { return n == null ? "—" : `${n.toFixed(2)}${suffix}`; }
+function fmt4(n: number | null | undefined, suffix = "") { return n == null ? "—" : `${n.toFixed(4)}${suffix}`; }
 
-function fmt2(n: number | null | undefined, suffix = "") {
-  return n == null ? "—" : `${n.toFixed(2)}${suffix}`;
-}
-
-function fmt4(n: number | null | undefined, suffix = "") {
-  return n == null ? "—" : `${n.toFixed(4)}${suffix}`;
-}
-
-function summarize(rows: Row[], provider: "retell" | "vapi") {
+function summarize(rows: Row[], provider: "retell" | "elevenlabs") {
   const subset = rows.filter((r) => r.provider === provider);
   const ttfas = subset.map((r) => r.ttfaMs).filter((v): v is number => typeof v === "number");
   const durations = subset.map((r) => r.durationSec).filter((v): v is number => typeof v === "number");
   const costs = subset.map((r) => r.costUsd).filter((v): v is number => typeof v === "number");
-
   const totalDurMin = durations.reduce((a, b) => a + b, 0) / 60;
   const totalCost = costs.reduce((a, b) => a + b, 0);
   const costPerMin = totalDurMin > 0 ? totalCost / totalDurMin : null;
 
   return {
-    provider,
     n: subset.length,
     ttfaP50: pct(ttfas, 50),
     ttfaP95: pct(ttfas, 95),
@@ -120,23 +109,24 @@ function main() {
   const events = loadEvents(path);
   const rows = rollup(events);
   const retell = summarize(rows, "retell");
-  const vapi = summarize(rows, "vapi");
+  const el = summarize(rows, "elevenlabs");
 
   console.log(`\nResultados del bench (${path}):\n`);
-  console.log("| Métrica                  | Retell        | Vapi          |");
-  console.log("|--------------------------|---------------|---------------|");
-  console.log(`| Llamadas medidas         | ${fmt(retell.n).padEnd(13)} | ${fmt(vapi.n).padEnd(13)} |`);
-  console.log(`| TTFA p50 (ms)            | ${fmt(retell.ttfaP50).padEnd(13)} | ${fmt(vapi.ttfaP50).padEnd(13)} |`);
-  console.log(`| TTFA p95 (ms)            | ${fmt(retell.ttfaP95).padEnd(13)} | ${fmt(vapi.ttfaP95).padEnd(13)} |`);
-  console.log(`| Duración media (s)       | ${fmt2(retell.durationAvgSec).padEnd(13)} | ${fmt2(vapi.durationAvgSec).padEnd(13)} |`);
-  console.log(`| Coste medio / llamada ($)| ${fmt4(retell.costAvgUsd).padEnd(13)} | ${fmt4(vapi.costAvgUsd).padEnd(13)} |`);
-  console.log(`| Coste por minuto ($)     | ${fmt4(retell.costPerMinUsd).padEnd(13)} | ${fmt4(vapi.costPerMinUsd).padEnd(13)} |`);
+  console.log("| Métrica                  | Retell        | ElevenLabs ConvAI |");
+  console.log("|--------------------------|---------------|-------------------|");
+  console.log(`| Llamadas medidas         | ${fmt(retell.n).padEnd(13)} | ${fmt(el.n).padEnd(17)} |`);
+  console.log(`| TTFA p50 (ms)            | ${fmt(retell.ttfaP50).padEnd(13)} | ${fmt(el.ttfaP50).padEnd(17)} |`);
+  console.log(`| TTFA p95 (ms)            | ${fmt(retell.ttfaP95).padEnd(13)} | ${fmt(el.ttfaP95).padEnd(17)} |`);
+  console.log(`| Duración media (s)       | ${fmt2(retell.durationAvgSec).padEnd(13)} | ${fmt2(el.durationAvgSec).padEnd(17)} |`);
+  console.log(`| Coste medio / llamada ($)| ${fmt4(retell.costAvgUsd).padEnd(13)} | ${fmt4(el.costAvgUsd).padEnd(17)} |`);
+  console.log(`| Coste por minuto ($)     | ${fmt4(retell.costPerMinUsd).padEnd(13)} | ${fmt4(el.costPerMinUsd).padEnd(17)} |`);
   console.log("");
   console.log("Notas:");
   console.log("- TTFA = time-to-first-audio del bot tras descolgar.");
-  console.log("- Coste = el que reporta el propio provider en su evento final");
-  console.log("  (call_analyzed en Retell, end-of-call-report en Vapi). Incluye");
-  console.log("  telefonía + LLM + TTS + STT cuando el provider los desglosa.");
+  console.log("- Coste Retell incluye telefonía + LLM + TTS + STT (combined_cost).");
+  console.log("- Coste ElevenLabs ConvAI NO incluye telefonía Twilio (eso lo cobra");
+  console.log("  Twilio aparte, ~$0.013/min outbound España). Súmalo a mano para");
+  console.log("  comparar manzanas con manzanas.");
 }
 
 main();

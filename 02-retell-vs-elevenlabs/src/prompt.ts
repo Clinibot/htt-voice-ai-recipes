@@ -1,12 +1,11 @@
-// Prompt único compartido por las dos implementaciones (Retell y Vapi).
+// Prompt único compartido por las dos implementaciones (Retell y ElevenLabs Conversational AI).
 // Usar el mismo guion es lo que hace la comparación honesta: misma tarea,
 // mismo flujo, misma voz nativa ES — solo cambia la plataforma.
 //
 // Las variables {{paciente}}, {{cita}}, {{negocio}} se inyectan en runtime:
-//   - Retell:  vía retell_llm_dynamic_variables en createPhoneCall
-//   - Vapi:    vía assistantOverrides.variableValues en call.create
-//
-// Si las cambias aquí, asegúrate de que ambos provider las pasen igual.
+//   - Retell:      vía retell_llm_dynamic_variables en createPhoneCall
+//   - ElevenLabs:  vía conversation_initiation_client_data.dynamic_variables
+//                  en POST /v1/convai/twilio/outbound-call
 
 export const SYSTEM_PROMPT = `Eres un asistente de voz amable del equipo de {{negocio}}. Llamas a un paciente para recordarle su cita.
 
@@ -38,9 +37,17 @@ export const FIRST_MESSAGE = "Hola, ¿hablo con {{paciente}}?";
 // quieres re-medir con otro setup; si los dejas distintos, la comparación pierde
 // validez.
 //
-// Default fijado a gpt-4.1 (gpt-4o-mini quedó retirado en 2026-05). Si tu
-// proveedor de orquestación todavía no aceptó "gpt-4.1" como string del
-// modelo, comprueba el dashboard antes de re-medir.
+// Default fijado a gpt-4.1 (HTT estándar; gpt-4o-mini quedó retirado en 2026-05).
+// Si alguno de los providers todavía no aceptó "gpt-4.1" como string, comprueba
+// el dashboard antes de re-medir.
 export const SHARED_MODEL = "gpt-4.1";
-// ElevenLabs Lucia (voz ES nativa) está disponible en los dos catálogos.
-export const SHARED_VOICE_ID = "Lucia";
+
+// ElevenLabs Lucia (voz ES nativa). En Retell se referencia como "11labs-Lucia"
+// (catálogo Retell); en ElevenLabs Conv AI es la voz "Lucia" del propio
+// catálogo de ElevenLabs.
+export const SHARED_VOICE_NAME = "Lucia";
+export const RETELL_VOICE_ID = "11labs-Lucia";
+// El voice_id real de Lucia en ElevenLabs (lo lees en el dashboard de Voices).
+// Por defecto dejamos un placeholder; se puede sobrescribir vía env.
+export const ELEVENLABS_LUCIA_VOICE_ID =
+  process.env.ELEVENLABS_LUCIA_VOICE_ID ?? "PUT_LUCIA_VOICE_ID_HERE";

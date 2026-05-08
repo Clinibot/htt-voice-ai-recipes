@@ -2,9 +2,6 @@
 //
 // Uso:
 //   npm run retell:call -- +34600000000 "María García" "martes 12 a las 10:30" "Clínica Sol" [bench-id]
-//
-// El último argumento opcional `bench-id` se mete en metadata.bench_id para que
-// el harness de medición pueda agrupar runs.
 
 import "dotenv/config";
 import Retell from "retell-sdk";

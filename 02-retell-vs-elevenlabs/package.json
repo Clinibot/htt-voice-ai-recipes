@@ -1,23 +1,24 @@
 {
-  "name": "htt-retell-vs-vapi",
+  "name": "htt-retell-vs-elevenlabs",
   "version": "0.1.0",
   "private": true,
-  "description": "Demo 02 — Misma tarea outbound (recordatorio cita) en Retell y Vapi para comparar latencia, coste y DX.",
+  "description": "Demo 02 — Misma tarea outbound (recordatorio cita) en Retell y en ElevenLabs Conversational AI para comparar latencia, coste y DX.",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "retell:create-agent": "tsx src/retell/createAgent.ts",
     "retell:call": "tsx src/retell/placeCall.ts",
-    "vapi:create-assistant": "tsx src/vapi/createAssistant.ts",
-    "vapi:call": "tsx src/vapi/placeCall.ts",
+    "elevenlabs:create-agent": "tsx src/elevenlabs/createAgent.ts",
+    "elevenlabs:call": "tsx src/elevenlabs/placeCall.ts",
     "bench": "tsx src/bench/run.ts",
     "bench:report": "tsx src/bench/report.ts"
   },
   "dependencies": {
-    "@vapi-ai/server-sdk": "^0.10.0",
+    "@elevenlabs/elevenlabs-js": "^1.16.0",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
-    "retell-sdk": "^4.18.0"
+    "retell-sdk": "^4.18.0",
+    "twilio": "^5.3.0"
   },
   "devDependencies": {
     "@types/express": "^4.17.21",

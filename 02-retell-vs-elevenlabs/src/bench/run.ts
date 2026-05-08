@@ -1,12 +1,8 @@
 // Lanza N llamadas al mismo destino (un teléfono que ATIENDE TÚ) usando ambos
-// proveedores, esperando entre llamadas para que no se pisen. Genera un bench-id
-// común para que el report pueda agrupar runs.
+// proveedores, esperando entre llamadas para que no se pisen.
 //
 // Uso:
-//   npm run bench -- --to +34600000000 --paciente "Test" --cita "hoy a las 18:00" --negocio "HTT" --runs 5 [--providers retell,vapi] [--gap 90]
-//
-// IMPORTANTE: contesta tú la llamada y deja que el bot arranque; cuelga cuando
-// quieras (con > 5 segundos basta para tener TTFA limpio).
+//   npm run bench -- --to +34600000000 --paciente "Test" --cita "hoy a las 18:00" --negocio "HTT" --runs 5 [--providers retell,elevenlabs] [--gap 90]
 
 import "dotenv/config";
 import { spawn } from "node:child_process";
@@ -18,7 +14,7 @@ type Args = {
   cita: string;
   negocio: string;
   runs: number;
-  providers: Array<"retell" | "vapi">;
+  providers: Array<"retell" | "elevenlabs">;
   gapSec: number;
 };
 
@@ -40,12 +36,12 @@ function parseArgs(): Args {
     cita: get("--cita", "hoy a las 18:00")!,
     negocio: get("--negocio", "HTT")!,
     runs: Number(get("--runs", "3")),
-    providers: (get("--providers", "retell,vapi")!.split(",") as Args["providers"]),
+    providers: get("--providers", "retell,elevenlabs")!.split(",") as Args["providers"],
     gapSec: Number(get("--gap", "90")),
   };
 }
 
-function callOnce(provider: "retell" | "vapi", benchId: string, args: Args): Promise<void> {
+function callOnce(provider: "retell" | "elevenlabs", benchId: string, args: Args): Promise<void> {
   return new Promise((resolveProm, rejectProm) => {
     const script = resolve(`src/${provider}/placeCall.ts`);
     const child = spawn(
@@ -67,8 +63,7 @@ async function main() {
   console.log(`  destino:    ${args.to}`);
   console.log(`  runs/prov:  ${args.runs}`);
   console.log(`  proveedores:${args.providers.join(", ")}`);
-  console.log(`  gap entre llamadas: ${args.gapSec}s`);
-  console.log("");
+  console.log(`  gap entre llamadas: ${args.gapSec}s\n`);
 
   for (let i = 0; i < args.runs; i++) {
     for (const provider of args.providers) {

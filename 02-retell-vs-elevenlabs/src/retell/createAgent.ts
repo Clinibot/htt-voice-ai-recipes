@@ -1,10 +1,10 @@
-// Crea el agente Retell equivalente al de Vapi.
+// Crea el agente Retell equivalente al de ElevenLabs.
 // Ejecutar una sola vez:  npm run retell:create-agent
 // Imprime el agent_id; cópialo a .env como RETELL_AGENT_ID.
 
 import "dotenv/config";
 import Retell from "retell-sdk";
-import { SYSTEM_PROMPT, FIRST_MESSAGE, SHARED_MODEL } from "../prompt.js";
+import { SYSTEM_PROMPT, FIRST_MESSAGE, SHARED_MODEL, RETELL_VOICE_ID } from "../prompt.js";
 
 const apiKey = process.env.RETELL_API_KEY;
 const webhookUrl = process.env.PUBLIC_WEBHOOK_URL;
@@ -27,7 +27,7 @@ async function main() {
   const agent = await retell.agent.create({
     response_engine: { type: "retell-llm", llm_id: llm.llm_id },
     agent_name: "HTT bench - Recordatorio ES (Retell)",
-    voice_id: "11labs-Lucia",
+    voice_id: RETELL_VOICE_ID,
     language: "es-ES",
     webhook_url: `${webhookUrl}/webhooks/retell`,
     voicemail_option: { action: { type: "hangup" } },
